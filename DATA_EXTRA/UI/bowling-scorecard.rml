@@ -1,0 +1,48 @@
+<rml>
+<head>
+<title>Bowling scorecard</title>
+<link type="text/rcss" href="shared.rcss" />
+<style>
+#score-screen { background-color: #05091485; }
+#score-board {
+    position: absolute;
+    box-sizing: border-box;
+    width: 65%;
+    left: 17.5%;
+    top: 24%;
+    min-height: 272dp;
+    padding: 19dp 23dp 18dp;
+    background-color: #101b2df7;
+    border: 2dp #74bdd3;
+}
+#score-title { font-size: 36dp; color: #9bdef1; }
+#score-detail { font-size: 23dp; padding: 0 0 12dp; color: #e8d4ad; }
+#score-frames { display: flex; min-height: 110dp; }
+.score-column, .score-labels { width: 0; text-align: center; flex: 1; }
+.score-labels { flex: 1.40; color: #9cc6d5; text-align: left; }
+.score-column { background-color: #172d40; border-right: 1dp #4b768a; }
+.score-labels div, .score-column div {
+    display: block;
+    box-sizing: border-box;
+    height: 37dp;
+    padding: 3dp 4dp;
+    font-size: 21dp;
+    border-bottom: 1dp #496777;
+}
+.frame-number { color: #91ccdc; background-color: #101f2f; }
+.frame-rolls { color: #fae6c0; }
+.frame-total { color: #d8eef5; }
+#score-close-row { display: flex; align-items: center; margin-top: 16dp; }
+#score-legend { flex: 1; color: #9cc6d5; font-size: 18dp; }
+#score-close { font-size: 21dp; padding-left: 21dp; padding-right: 21dp; }
+</style>
+</head>
+<body id="score-screen">
+<div id="score-board">
+    <h2 id="score-title"></h2>
+    <p id="score-detail"></p>
+    <div id="score-frames"></div>
+    <div id="score-close-row"><span id="score-legend">X Strike &nbsp; / Spare &nbsp; - Miss</span><button id="score-close" data-action="close">Close</button></div>
+</div>
+</body>
+</rml>

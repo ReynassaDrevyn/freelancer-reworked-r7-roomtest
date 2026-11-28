@@ -1,0 +1,60 @@
+<rml>
+<head>
+<title>Dialogue</title>
+<link type="text/rcss" href="shared.rcss" />
+<style>
+#dialogue { background-color: #04081435; }
+#dialogue-panel {
+    position: absolute;
+    box-sizing: border-box;
+    left: 23%;
+    bottom: 7%;
+    width: 54%;
+    padding: 16dp 22dp 18dp;
+    border: 2dp #67bfdc;
+    background-color: #10162bea;
+}
+#speaker { color: #8dd4ec; font-size: 32dp; }
+#line { margin: 0 0 12dp; font-size: 25dp; }
+.dialogue-choice {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 5dp;
+    text-align: left;
+    font-size: 24dp;
+}
+
+#tour-scoreboard { display: none; }
+.tournament-menu #dialogue-panel { background-color: #0b1628f4; border: 1px #7bb5ce; padding: 15px 20px; }
+.tournament-menu #speaker { font-size: 39dp; color: #b9ecf9; }
+.tournament-menu #line { font-size: 24dp; color: #c4dce6; }
+.tournament-menu .dialogue-choice { font-size: 26dp; padding: 6px 13px; margin-top: 4px; }
+.tournament-results #dialogue-panel {
+    left: 22%; width: 56%; top: 7%; bottom: auto; max-height: 86%; overflow-y: auto;
+}
+.tournament-results #tour-scoreboard { display: block; margin: 8px 0 12px; }
+.tour-row { display: flex; font-size: 22dp; padding: 3px 7px; color: #e7f3f8; border-bottom: 1px #29475b; }
+.tour-row span { width: 17%; text-align: center; }
+.tour-row span:nth-child(2) { width: 49%; text-align: left; }
+.tour-table-head { color: #89bed3; font-weight: bold; }
+.tour-local { background-color: #1d4354; color: #f4fdff; font-weight: bold; }
+
+.elevator-stops { position: relative; z-index: 0; }
+.elevator-stops scrollbarvertical { width: 15dp; margin-left: 5dp; background-color: #10162b; }
+.elevator-stops scrollbarvertical slidertrack { background-color: #162d43; }
+.elevator-stops scrollbarvertical sliderbar { background-color: #79b9cf; min-height: 22dp; border: 1dp #bcdfed; }
+.elevator-stops scrollbarvertical sliderbar:hover { background-color: #b6e5f4; }
+.elevator-stops scrollbarvertical sliderarrowdec,
+.elevator-stops scrollbarvertical sliderarrowinc { height: 0; }
+</style>
+</head>
+<body id="dialogue" tabindex="0">
+<div id="dialogue-panel" tabindex="0">
+<h2 id="speaker"></h2>
+<p id="line"></p>
+<div id="tour-scoreboard"></div>
+<div id="choices"></div>
+</div>
+</body>
+</rml>
+

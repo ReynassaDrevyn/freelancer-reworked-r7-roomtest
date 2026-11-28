@@ -1,0 +1,141 @@
+<rml>
+<head>
+<title>Walk and skate HUD</title>
+<link type="text/rcss" href="shared.rcss" />
+<style>
+#walk-interaction { pointer-events: none; background-color: transparent; }
+#placement { position: absolute; top: 9.45%; left: 0; width: 100%; display: flex; justify-content: center; }
+#hint {
+    display: flex;
+    padding: 3dp 12dp 4dp;
+    border: 1dp #5899b6;
+    background-color: #10182be8;
+    color: #d2ecf7;
+    font-size: 18dp;
+}
+#key { color: #81c8e6; margin-right: 6dp; }
+#skate-display {
+    display: none;
+    text-align: center;
+    background-color: #10182be8;
+    border: 1dp #c58a58;
+    padding: 4dp 12dp 5dp;
+}
+#skate-score { color: #ffe5be; font-size: 24dp; }
+#skate-controls { color: #b6d3e7; font-size: 15dp; }
+.skatepark #hint { display: none; }
+.skatepark #skate-display { display: block; }
+#bowl-display, #scorecard-button { display: none; }
+.bowling #hint { display: none; }
+.bowling #bowl-display, .bowling #scorecard-button { display: block; }
+#bowl-display {
+    text-align: center;
+    background-color: #0d172be9;
+    border: 1dp #6baabf;
+    padding: 4dp 12dp 5dp;
+}
+#bowl-status { display: block; color: #f5e2bc; font-size: 24dp; }
+#bowl-detail { display: block; color: #c7e1ec; font-size: 17dp; }
+#scorecard-button {
+    position: absolute;
+    right: 2.35%;
+    bottom: 4%;
+    color: #e8f3f8;
+    background-color: #102635ef;
+    border: 1dp #73bed0;
+    font-size: 21dp;
+    padding: 5dp 15dp;
+}
+#scorecard-key { margin-left: 7dp; color: #83c9dd; }
+
+.tournament #hint { display: none; }
+#tour-display, #tour-status, #tour-controls, #tour-reticle, #tour-damage,
+#tour-center, #tour-feed, #tour-protection { display: none; }
+.tournament #tour-display, .tournament #tour-status, .tournament #tour-controls { display: block; }
+.tournament.tour-aiming #tour-reticle, .tournament.tour-hurt #tour-damage,
+.tournament.tour-center-show #tour-center, .tournament.tour-feed-show #tour-feed,
+.tournament.tour-protected #tour-protection { display: block; }
+#tour-display, #tour-status, #tour-center, #tour-feed, #tour-controls {
+    border: 1px #629daf;
+    background-color: #0b1626e9;
+}
+#tour-display { text-align: center; padding: 5px 14px; }
+#tour-score { color: #e4f6fc; font-family: "Segoe UI"; font-size: 21dp; }
+#tour-status { position: absolute; left: 2.7%; bottom: 4.7%; width: 274dp; padding: 8px 11px; }
+#tour-health { display: flex; justify-content: space-between; color: #eef7fc; font-family: "Segoe UI"; font-size: 20dp; }
+#tour-health-value { font-weight: bold; }
+#tour-health-track { display: block; width: 100%; height: 4px; margin: 6px 0; background-color: #3d4a5a; }
+#tour-health-fill { display: block; height: 4px; width: 100%; background-color: #70ddec; }
+.tour-low #tour-health-fill { background-color: #ff8068; }
+#tour-loadout { display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
+#tour-cells { padding-left: 12dp; white-space: nowrap; color: #c8edf7; font-family: "Segoe UI"; font-size: 21dp; font-weight: bold; }
+#tour-weapon { color: #ecf5fc; font-family: "Segoe UI"; font-size: 19dp; white-space: nowrap; }
+#tour-protection { color: #a2f5e4; font-family: "Segoe UI"; font-size: 17dp; margin-top: 6px; }
+#tour-controls {
+    position: absolute; bottom: 4.7%; right: 2.7%; color: #edf6fc;
+    font-family: "Segoe UI"; font-size: 17dp; padding: 5px 8px;
+}
+#tour-feed {
+    position: absolute; top: 16%; right: 2.7%; text-align: right;
+    color: #eef5fa; font-size: 21dp; padding: 4px 10px;
+}
+#tour-center {
+    position: absolute; top: 56%; left: 28%; width: 44%; text-align: center;
+    font-size: 28dp; padding: 7px 0; color: #effbff;
+}
+#tour-reticle {
+    position: absolute; left: 50%; top: 50%;
+    margin-left: -16dp; margin-top: -16dp; width: 32dp; height: 32dp;
+}
+#tour-reticle div { position: absolute; background-color: #f3fafc; border: 1px #132332; }
+#tour-reticle .left { left: 0; top: 14dp; width: 9dp; height: 2dp; }
+#tour-reticle .right { right: 0; top: 14dp; width: 9dp; height: 2dp; }
+#tour-reticle .up { left: 14dp; top: 0; width: 2dp; height: 9dp; }
+#tour-reticle .down { left: 14dp; bottom: 0; width: 2dp; height: 9dp; }
+#tour-reticle .dot { left: 14dp; top: 14dp; width: 2dp; height: 2dp; }
+.tour-hit #tour-reticle div { background-color: #7befff; }
+.tour-frag #tour-reticle div { background-color: #ffc069; }
+#tour-damage {
+    position: absolute; top: 50%; left: 50%; width: 94px; height: 94px;
+    margin-left: -47px; margin-top: -47px;
+}
+#tour-damage div { position: absolute; display: none; background-color: #ff8067; border: 1px #511914; }
+#tour-damage .front { left: 35px; top: 0; width: 22px; height: 4px; }
+#tour-damage .back { left: 35px; bottom: 0; width: 22px; height: 4px; }
+#tour-damage .left { top: 35px; left: 0; width: 4px; height: 22px; }
+#tour-damage .right { top: 35px; right: 0; width: 4px; height: 22px; }
+.tour-front #tour-damage .front, .tour-back #tour-damage .back,
+.tour-left #tour-damage .left, .tour-right #tour-damage .right { display: block; }
+#tour-charge-track { display: block; width: 100%; height: 3px; margin: 5px 0 0; background-color: #3b4554; }
+#tour-charge-fill { display: block; height: 3px; width: 100%; background-color: #d2b574; }
+</style>
+</head>
+<body id="walk-interaction">
+<div id="placement">
+    <div id="hint"><span id="key">[E]</span><span id="walk-npc"></span></div>
+    <div id="skate-display">
+        <div id="skate-score"></div>
+        <div id="skate-controls">W Push &nbsp; S Brake &nbsp; A/D Steer &nbsp; Space Ollie &nbsp; Q Kickflip &nbsp; F 360</div>
+    </div>
+    <div id="bowl-display">
+        <div id="bowl-status"></div>
+        <div id="bowl-detail"></div>
+    </div>
+    <div id="tour-display"><div id="tour-score"></div></div>
+</div>
+<div id="tour-damage"><div class="front"></div><div class="left"></div><div class="back"></div><div class="right"></div></div>
+<div id="tour-reticle"><div class="left"></div><div class="right"></div><div class="up"></div><div class="down"></div><div class="dot"></div></div>
+<div id="tour-feed"></div>
+<div id="tour-center"></div>
+<div id="tour-status">
+    <div id="tour-health"><span>HEALTH</span><span id="tour-health-value"></span></div>
+    <div id="tour-health-track"><div id="tour-health-fill"></div></div>
+    <div id="tour-loadout"><span id="tour-weapon"></span><span id="tour-cells"></span></div>
+    <div id="tour-charge-track"><div id="tour-charge-fill"></div></div>
+    <div id="tour-protection">RESPAWN PROTECTION</div>
+</div>
+<div id="tour-controls">1/2 Blaster &nbsp;·&nbsp; R Recharge &nbsp;·&nbsp; V View &nbsp;·&nbsp; Tab Scores</div>
+<button id="scorecard-button" tabindex="-1">Scorecard<span id="scorecard-key">[B]</span></button>
+</body>
+</rml>
+
